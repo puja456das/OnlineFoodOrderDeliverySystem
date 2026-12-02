@@ -47,13 +47,15 @@ The three backend services run as separate processes on separate ports. They sha
    ```
 
    When the database schema changes, generate a migration first with `npm run db:generate`.
-6. Start all three backend services:
+6. Start the entire system from the repository root:
 
    ```sh
-   npm run dev:backend
+   npm run dev
    ```
 
-   Start one service at a time with `npm run dev:backend:customer`, `npm run dev:backend:owner`, or `npm run dev:backend:website`.
+   This builds the shared backend packages, then starts all three APIs, the website, and both Expo app development servers together. Keep this terminal open. Start an Android emulator before running the command if you plan to test the Android apps.
+
+   To run only the backend services, use `npm run dev:backend`. Start an individual backend with `npm run dev:backend:customer`, `npm run dev:backend:owner`, or `npm run dev:backend:website`.
 
 ## Backend services and routes
 
@@ -78,7 +80,7 @@ The three backend services run as separate processes on separate ports. They sha
 
 ## Run the frontends
 
-With the backend services running, start each frontend in a separate terminal:
+The `npm run dev` command starts all frontends together with the backend. To start a frontend separately, use:
 
 ```sh
 npm run dev:web
