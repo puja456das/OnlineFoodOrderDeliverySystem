@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "BiteDash Restaurant",
+    "slug": "bitedash-restaurant-owner",
+    "scheme": "bitedash-owner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.bitedash.restaurant",
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "BiteDash Customer",
+    "slug": "bitedash-customer",
+    "scheme": "bitedash",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.bitedash.customer",
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "online-food-order-delivery",
+  "private": true,
+  "workspaces": [
+    "frontend/*",
+    "backend/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:backend-packages": "npm run build --workspace=@food/shared && npm run build --workspace=@food/database && npm run build --workspace=@food/backend-core",
+    "build:backend": "npm run build:backend-packages && npm run build --workspace=@food/backend-customer-api && npm run build --workspace=@food/backend-owner-api && npm run build --workspace=@food/backend-website-api",
+    "dev": "npm run dev:backend",
+    "dev:backend": "npm run build:backend-packages && concurrently -k -n customer,owner,website -c blue,green,magenta \"npm:dev --workspace=@food/backend-customer-api\" \"npm:dev --workspace=@food/backend-owner-api\" \"npm:dev --workspace=@food/backend-website-api\"",
+    "dev:backend:customer": "npm run build:backend-packages && npm run dev --workspace=@food/backend-customer-api",
+    "dev:backend:owner": "npm run build:backend-packages && npm run dev --workspace=@food/backend-owner-api",
+    "dev:backend:website": "npm run build:backend-packages && npm run dev --workspace=@food/backend-website-api",
+    "dev:api": "npm run dev:backend:website",
+    "dev:web": "npm run dev --workspace=@food/web",
+    "dev:mobile": "npm run dev --workspace=@food/mobile",
+    "dev:owner": "npm run dev --workspace=@food/restaurant-owner",
+    "build": "npm run build:backend",
+    "build:web": "npm run build --workspace=@food/web",
+    "typecheck:backend": "npm run build:backend-packages && npm run typecheck --workspace=@food/backend-customer-api && npm run typecheck --workspace=@food/backend-owner-api && npm run typecheck --workspace=@food/backend-website-api && npm run typecheck --workspace=@food/backend-core",
+    "typecheck:apps": "npm run typecheck --workspace=@food/mobile && npm run typecheck --workspace=@food/restaurant-owner && npm run typecheck --workspace=@food/web",
+    "typecheck": "npm run typecheck:backend && npm run typecheck:apps",
+    "test:backend": "npm run build:backend-packages && npm run test --workspace=@food/backend-core",
+    "db:generate": "npm run db:generate --workspace=@food/database",
+    "db:migrate": "npm run db:migrate --workspace=@food/database",
+    "db:seed": "npm run db:seed --workspace=@food/database"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "~6.0.3"
+  }
+}
